@@ -22,7 +22,7 @@ def clear_data():
 dag_diabetes = DAG(
     dag_id="train_diabetes_pipe",
     start_date=datetime(2026, 3, 4),
-    concurrency=4,
+    max_active_tasks=4,
     schedule_interval=timedelta(minutes=60),
     max_active_runs=1,
     catchup=False,
